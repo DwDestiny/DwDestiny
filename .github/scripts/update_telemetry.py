@@ -117,12 +117,15 @@ def fetch_public_profile_stats(username: str) -> dict[str, Any]:
         top_langs.append(("Other", other_bytes))
     lang_total = sum(v for _, v in top_langs) or 1
 
-    # Public contributions heatmap (matches anonymous visitor view strictly).
+    # Public contributions heatmap (always matches anonymous visitor view strictly,
+    # even when GITHUB_TOKEN is supplied for REST API rate-limit headroom).
     weeks: list[list[tuple[str, int]]] = []
     public_total = 0
     active_days = 0
-    token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
-    if token:
+    use_graphql_contribs = os.environ.get("USE_GRAPHQL_CONTRIBS") == "1" and bool(
+        os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
+    )
+    if use_graphql_contribs:
         query = """
         query($login: String!) {
           user(login: $login) {

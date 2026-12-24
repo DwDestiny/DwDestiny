@@ -22,8 +22,9 @@ jobs:
 
       - name: Generate public telemetry SVGs
         env:
-          # Empty token forces public unauthenticated scrape for contributions
-          # so private activity is never included, while REST stays unblocked.
+          # Pass built-in token for REST API rate-limit headroom.
+          # Contribution calendar still scrapes the public HTML page so private activity is never included.
+          GITHUB_TOKEN: ${{ github.token }}
           PROFILE_USERNAME: DwDestiny
           TELEMETRY_OUT_DIR: assets/generated
         run: python3 .github/scripts/update_telemetry.py

@@ -58,7 +58,7 @@ I care most about the unglamorous parts that keep agentic workflows honest: **ha
 
 | Project | What it does | Stack | License |
 | --- | --- | --- | --- |
-| [**agent-factory**](https://github.com/DwDestiny/agent-factory) | Turns Claude Code, Codex & Antigravity into a multi-worktree software factory with cross-model QA, incremental CI, and a live telemetry board. ([Site ↗](https://dwdestiny.github.io/agent-factory/)) | Shell · Python · HTML | MIT |
+| [**agent-factory**](https://github.com/DwDestiny/agent-factory) | Turns Claude Code, Codex & Antigravity into a multi-worktree software factory with cross-model QA, incremental CI, and a live telemetry board. [Site&nbsp;↗](https://dwdestiny.github.io/agent-factory/) | Shell · Python · HTML | MIT |
 | [**yonty-bot**](https://github.com/DwDestiny/yonty-bot) | Self-hosted multi-agent coding team inside Feishu/Lark & WeCom. Isolated branches, teammate approval gates, and service-re-run verify checks. | Python · JS · Docker | MIT |
 | [**codex-visual-asset-skills**](https://github.com/DwDestiny/codex-visual-asset-skills) | Visual asset pipeline for Codex: solid-color AI renders → clean transparent PNG cutouts, animation frames, GIF previews & spritesheet atlas. | Python | MIT |
 | [**my_skill**](https://github.com/DwDestiny/my_skill) | Curated monorepo of reusable Agent Skills & Plugins: `wxops`, `ui-delivery`, `design-techniques`, `geb-project-doc-system`, `video-craft`, `product-expert`. | Python · TS · Shell | MIT |

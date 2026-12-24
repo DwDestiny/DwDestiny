@@ -364,10 +364,10 @@ def build_artifacts_html(theme: str) -> str:
     codex_img = b64_img(TMP / f"codex-specimen-{theme}.png")
 
     cards = [
-        ("01", "agent-factory", "Multi-worktree software factory · QA & incremental CI", "MIT · v0.13.1", af_img, "#0B0B0B" if is_dark else "#FAFAFA", "contain"),
-        ("02", "yonty-bot", "ChatOps coding team · service-enforced verify gates", "MIT · v6.9.1", yonty_img, "#F5E9D6", "contain"),
-        ("03", "my_skill", "design-techniques plugin · layered ink-reveal specimen", "OPEN SKILLS", layered_img, "#0B0D10", "contain"),
-        ("04", "codex-visual-asset-skills", "Transparent PNG · sprite atlas · Mai pet preview", "MIT · 76 ★", codex_img, "#18181C" if is_dark else "#EFEFEC", "cover"),
+        ("01", "agent-factory", "Multi-worktree software factory · QA & incremental CI", "MIT · FACTORY", af_img, "#0B0B0B" if is_dark else "#FAFAFA", "contain"),
+        ("02", "yonty-bot", "ChatOps coding team · service-enforced verify gates", "MIT · CHATOPS", yonty_img, "#F5E9D6", "contain"),
+        ("03", "my_skill", "design-techniques plugin · layered ink-reveal specimen", "MIT · SKILLS", layered_img, "#0B0D10", "contain"),
+        ("04", "codex-visual-asset-skills", "Transparent PNG · sprite atlas · Mai pet preview", "MIT · SPRITE PIPELINE", codex_img, "#18181C" if is_dark else "#EFEFEC", "cover"),
     ]
 
     cards_html = "".join(
@@ -541,7 +541,7 @@ def build_ecosystem_svg(theme: str) -> str:
     <rect width="316" height="106" rx="10" fill="{card_hi}" stroke="{accent}" stroke-width="1.5"/>
     <rect x="20" y="18" width="8" height="8" transform="rotate(45 24 22)" fill="{accent}"/>
     <text x="38" y="27" font-family="{mono}" font-size="11.5" font-weight="700" letter-spacing="1.2" fill="{accent}">CORE ENGINE</text>
-    <text x="296" y="27" font-family="{mono}" font-size="11.5" fill="{muted}" text-anchor="end">v0.13.1</text>
+    <text id="ver-agent-factory" x="296" y="27" font-family="{mono}" font-size="11.5" fill="{muted}" text-anchor="end">v0.13.1</text>
     <text x="20" y="59" font-family="{sans}" font-size="24" font-weight="750" fill="{ink}">agent-factory</text>
     <text x="20" y="86" font-family="{sans}" font-size="16" fill="{sec}">Parallel worktrees · cross-model QA</text>
   </g>
@@ -549,7 +549,7 @@ def build_ecosystem_svg(theme: str) -> str:
     <rect width="316" height="106" rx="10" fill="{card_hi}" stroke="{rule_s}" stroke-width="1.3"/>
     <circle cx="24" cy="22" r="4" fill="{ink}"/>
     <text x="36" y="27" font-family="{mono}" font-size="11.5" font-weight="700" letter-spacing="1.2" fill="{sec}">CHATOPS TEAM</text>
-    <text x="296" y="27" font-family="{mono}" font-size="11.5" fill="{muted}" text-anchor="end">v6.9.1</text>
+    <text id="ver-yonty-bot" x="296" y="27" font-family="{mono}" font-size="11.5" fill="{muted}" text-anchor="end">v6.9.1</text>
     <text x="20" y="59" font-family="{sans}" font-size="24" font-weight="750" fill="{ink}">yonty-bot</text>
     <text x="20" y="86" font-family="{sans}" font-size="16" fill="{sec}">Feishu / Lark / WeCom · verify gates</text>
   </g>

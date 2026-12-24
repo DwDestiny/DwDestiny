@@ -197,6 +197,20 @@ def fetch_public_profile_stats(username: str) -> dict[str, Any]:
     # Keep only the most recent 52 weeks for crisp grid alignment
     weeks = weeks[-52:]
 
+    # Keep existing tags if a release lookup fails
+    def latest_tag(repo: str, fallback: str) -> str:
+        try:
+            rel = http_json(f"https://api.github.com/repos/{username}/{repo}/releases/latest")
+            tag = str(rel.get("tag_name") or "").strip()
+            return tag if tag else fallback
+        except urllib.error.URLError:
+            return fallback
+
+    release_tags = {
+        "agent-factory": latest_tag("agent-factory", ""),
+        "yonty-bot": latest_tag("yonty-bot", ""),
+    }
+
     return {
         "username": username,
         "created_year": created_year,
@@ -207,6 +221,7 @@ def fetch_public_profile_stats(username: str) -> dict[str, Any]:
         "public_contributions": public_total,
         "active_days": active_days,
         "weeks": weeks,
+        "release_tags": release_tags,
         "languages": [
             {"name": name, "bytes": b, "pct": b * 100.0 / lang_total}
             for name, b in top_langs
@@ -368,6 +383,28 @@ def render_svg(stats: dict[str, Any], theme_name: str) -> str:
 """
 
 
+def update_ecosystem_versions(release_tags: dict[str, str]) -> None:
+    """Keep release version labels inside PLATE 01 ecosystem SVGs fresh."""
+    import re
+
+    eco_dir = Path(os.environ.get("ECOSYSTEM_DIR", "assets/readme"))
+    for theme in ("light", "dark"):
+        svg_path = eco_dir / f"ecosystem-{theme}.svg"
+        if not svg_path.exists():
+            continue
+        content = svg_path.read_text(encoding="utf-8")
+        updated = content
+        for repo, tag in release_tags.items():
+            if not tag:
+                continue
+            safe_tag = html.escape(tag)
+            pattern = rf'(<text[^>]*id="ver-{re.escape(repo)}"[^>]*>)[^<]*(</text>)'
+            updated = re.sub(pattern, rf"\g<1>{safe_tag}\g<2>", updated, count=1)
+        if updated != content:
+            svg_path.write_text(updated, encoding="utf-8")
+            print(f"updated versions in {svg_path}")
+
+
 def main() -> int:
     stats = fetch_public_profile_stats(USERNAME)
     OUT_DIR.mkdir(parents=True, exist_ok=True)
@@ -376,6 +413,7 @@ def main() -> int:
         out = OUT_DIR / f"telemetry-{theme}.svg"
         out.write_text(svg, encoding="utf-8")
         print(f"wrote {out} ({len(svg)} bytes)")
+    update_ecosystem_versions(stats.get("release_tags", {}))
     print(json.dumps({k: v for k, v in stats.items() if k != "weeks"}, indent=2))
     return 0
 

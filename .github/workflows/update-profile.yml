@@ -31,12 +31,12 @@ jobs:
 
       - name: Commit updated plates if changed
         run: |
-          if git diff --quiet assets/generated/; then
+          if git diff --quiet assets/generated/ assets/readme/ecosystem-light.svg assets/readme/ecosystem-dark.svg; then
             echo "No telemetry changes."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/generated/telemetry-light.svg assets/generated/telemetry-dark.svg
+          git add assets/generated/telemetry-light.svg assets/generated/telemetry-dark.svg assets/readme/ecosystem-light.svg assets/readme/ecosystem-dark.svg
           git commit -m "chore: refresh public telemetry plates"
           git push
